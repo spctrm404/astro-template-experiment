@@ -1,0 +1,7 @@
+{
+  "editor.inlineSuggest.enabled": false,
+  "stylelint.validate": ["css", "astro"],
+  "editor.codeActionsOnSave": {
+    "source.fixAll.stylelint": "explicit"
+  }
+}

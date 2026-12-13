@@ -1,0 +1,31 @@
+/*
+  화면 너비에 따라 값을 부드럽게 바꾸기 위한 기준. space.css와 type.css가 사용한다.
+
+  새 값을 만들 때: calc(최소 + (최대 - 최소) * var(--fluid))
+  예) padding: calc(1rem + (2rem - 1rem) * var(--fluid));
+*/
+:root {
+  /* 값이 변하는 화면 너비 구간. 이 구간 밖에서는 최소 또는 최대로 고정 */
+  --viewport-min: 20rem;
+  --viewport-max: 80rem;
+
+  /*
+    구간 안에서 현재 화면 너비의 위치. 단위 없는 0(최소 너비 이하) ~ 1(최대 너비 이상)
+
+    (현재 너비 - 최소) / (최대 - 최소)와 같은 값이다.
+    길이끼리 나누는 calc()를 지원하지 않는 브라우저가 있어 tan(atan2(a, b)) = a / b로 계산한다.
+  */
+  --fluid: clamp(
+    0,
+    tan(atan2(100vw - var(--viewport-min), var(--viewport-max) - var(--viewport-min))),
+    1
+  );
+
+  /*
+    progress()를 지원하면 같은 값을 더 간단히 계산한다. 기본으로 0 ~ 1을 벗어나지 않는다.
+    커스텀 속성은 미지원 함수도 유효한 값으로 받아들이므로, @supports 없이 덮어쓰면 위의 값을 잃는다.
+  */
+  @supports (width: calc(1px * progress(1px, 0px, 2px))) {
+    --fluid: progress(100vw, var(--viewport-min), var(--viewport-max));
+  }
+}

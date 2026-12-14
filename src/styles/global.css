@@ -1,7 +1,8 @@
 /* 전역 CSS 진입점. 뒤에 적은 레이어가 우선하고, 레이어 밖의 스타일이 가장 우선한다. */
-@layer tokens, reset;
+@layer tokens, reset, layout;
 
 @import './tokens/fluid.css' layer(tokens);
 @import './tokens/type.css' layer(tokens);
 @import './tokens/space.css' layer(tokens);
 @import './reset.css' layer(reset);
+@import './layout.css' layer(layout);

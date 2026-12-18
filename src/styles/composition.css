@@ -1,5 +1,5 @@
 /*
-  레이아웃 클래스. 자식 요소의 배치와 간격만 다루고, 색이나 글꼴 같은 꾸밈은 넣지 않는다.
+  컴포지션 클래스. 자식 요소의 배치와 간격만 다루고, 색이나 글꼴 같은 꾸밈은 넣지 않는다.
   기반: Heydon Pickering & Andy Bell, Every Layout — https://every-layout.dev/
 
   각 클래스의 변수는 모두 선택 사항이며, 지정하지 않으면 코드에 적힌 기본값을 사용한다.
@@ -79,7 +79,6 @@
 
 /*
   모두 같은 너비로 가로 배치하고, 각 칸이 최소 너비보다 좁아지면 모두 세로로 쌓음
-  sibling-count() 지원: Chrome 138, Safari 26.2, Firefox 154부터
 
   --switcher-min    칸의 최소 너비
   --switcher-space  칸 사이의 간격. 계산에 쓰이므로 0도 0px처럼 단위를 붙임
@@ -125,20 +124,4 @@
     minmax(min(var(--grid-min, 16rem), 100%), 1fr)
   );
   gap: var(--grid-space, var(--space-s));
-}
-
-/*
-  아이콘을 주변 글자 크기에 맞추고 글줄의 세로 가운데에 배치. viewBox가 있는 svg에 직접 지정
-  아이콘 크기만 바꾸려면 font-size 대신 inline-size를 지정. 글줄 높이까지 키울 수 있음
-*/
-.icon {
-  /* 리셋이 svg를 block으로 바꾸므로 글줄 안에 놓이도록 되돌림 */
-  display: inline-block;
-  /* flex 안에서 공간이 모자라도 찌그러지지 않도록 함 */
-  flex-shrink: 0;
-  inline-size: 1em;
-  /* 상자 높이를 한 줄 높이와 같게 함. 그림은 1em 크기로 상자 가운데에 그려짐 */
-  block-size: 1lh;
-  /* 높이가 줄과 같으므로 위를 맞추면 줄에 정확히 겹침 */
-  vertical-align: top;
 }

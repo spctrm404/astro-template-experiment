@@ -1,0 +1,33 @@
+/*
+  클래스를 붙이지 않은 HTML 요소의 기본 모양. 토큰으로 이 사이트의 모양을 정한다.
+  브라우저 기본값을 고치는 것은 reset.css에, 요소 사이의 간격은 composition.css의 .stack에 맡긴다.
+
+  reset.css와 같이 :where()로 명시도를 0으로 유지한다.
+*/
+
+/* 본문 */
+:where(body) {
+  font-size: var(--font-size-1);
+}
+
+/* 제목. 이보다 큰 단계(5, 6)는 필요한 컴포넌트에서 직접 사용 */
+:where(h1) {
+  font-size: var(--font-size-4);
+}
+
+:where(h2) {
+  font-size: var(--font-size-3);
+}
+
+:where(h3) {
+  font-size: var(--font-size-2);
+}
+
+/* 본문과 같은 크기. 브라우저 기본값인 굵은 글씨로 구분 */
+:where(h4, h5, h6) {
+  font-size: var(--font-size-1);
+}
+
+:where(small) {
+  font-size: var(--font-size-0);
+}

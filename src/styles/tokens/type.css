@@ -8,31 +8,31 @@
 
   비율을 직접 정하지 않고 기준과 본문 크기로 구한다(본문 / 기준).
   따라서 둘 중 하나만 바꿔도 다른 단계의 크기가 함께 바뀐다.
+  나눗셈 결과가 단위 없는 비율이 되도록, 기준과 본문 크기는 단위 없는 rem 숫자로 적는다.
 */
 :root {
-  /* 최소 화면 너비에서의 크기. 단위 없는 px 숫자이므로 속성에 직접 쓰지 않는다. */
-  --font-size-base-min: 14;
-  --font-size-body-min: 16;
+  /* 최소 화면 너비에서의 크기. 단위 없는 rem 숫자(14px, 16px)이므로 속성에 직접 쓰지 않는다. */
+  --font-size-base-min: 0.875;
+  --font-size-body-min: 1;
   --font-size-ratio-min: calc(var(--font-size-body-min) / var(--font-size-base-min));
 
-  /* 최대 화면 너비에서의 크기. 단위 없는 px 숫자 */
-  --font-size-base-max: 14;
-  --font-size-body-max: 20;
+  /* 최대 화면 너비에서의 크기. 단위 없는 rem 숫자(14px, 20px) */
+  --font-size-base-max: 0.875;
+  --font-size-body-max: 1.25;
   --font-size-ratio-max: calc(var(--font-size-body-max) / var(--font-size-base-max));
 
-  /* 화면 너비에 따라 변하는 기준 크기. 0.0625rem(= 1/16rem)을 곱해 px 숫자를 rem으로 변환 */
+  /* 화면 너비에 따라 변하는 기준 크기. 여기서 rem 단위를 붙임 */
   --font-size-base-fluid: calc(
     (
-        var(--font-size-base-min) + (var(--font-size-base-max) - var(--font-size-base-min)) *
-          var(--fluid)
-      ) *
-      0.0625rem
+        var(--font-size-base-min) +
+          (var(--font-size-base-max) - var(--font-size-base-min)) * var(--fluid)
+      ) * 1rem
   );
 
   /* 화면 너비에 따라 변하는 단계 간 비율. 단위 없음 */
   --font-size-ratio-fluid: calc(
-    var(--font-size-ratio-min) + (var(--font-size-ratio-max) - var(--font-size-ratio-min)) *
-      var(--fluid)
+    var(--font-size-ratio-min) +
+      (var(--font-size-ratio-max) - var(--font-size-ratio-min)) * var(--fluid)
   );
 
   /*
@@ -40,13 +40,31 @@
     음수 단계는 비율로 나누는 셈이라, 변하는 비율을 쓰면 큰 화면에서 오히려 작아진다.
     이를 막기 위해 음수 단계만 최소 화면의 비율(ratio-min)로 고정한다.
   */
-  --font-size--2: calc(var(--font-size-base-fluid) * pow(var(--font-size-ratio-min), -2));
-  --font-size--1: calc(var(--font-size-base-fluid) * pow(var(--font-size-ratio-min), -1));
-  --font-size-0: calc(var(--font-size-base-fluid) * pow(var(--font-size-ratio-fluid), 0));
-  --font-size-1: calc(var(--font-size-base-fluid) * pow(var(--font-size-ratio-fluid), 1));
-  --font-size-2: calc(var(--font-size-base-fluid) * pow(var(--font-size-ratio-fluid), 2));
-  --font-size-3: calc(var(--font-size-base-fluid) * pow(var(--font-size-ratio-fluid), 3));
-  --font-size-4: calc(var(--font-size-base-fluid) * pow(var(--font-size-ratio-fluid), 4));
-  --font-size-5: calc(var(--font-size-base-fluid) * pow(var(--font-size-ratio-fluid), 5));
-  --font-size-6: calc(var(--font-size-base-fluid) * pow(var(--font-size-ratio-fluid), 6));
+  --font-size--2: calc(
+    var(--font-size-base-fluid) * pow(var(--font-size-ratio-min), -2)
+  );
+  --font-size--1: calc(
+    var(--font-size-base-fluid) * pow(var(--font-size-ratio-min), -1)
+  );
+  --font-size-0: calc(
+    var(--font-size-base-fluid) * pow(var(--font-size-ratio-fluid), 0)
+  );
+  --font-size-1: calc(
+    var(--font-size-base-fluid) * pow(var(--font-size-ratio-fluid), 1)
+  );
+  --font-size-2: calc(
+    var(--font-size-base-fluid) * pow(var(--font-size-ratio-fluid), 2)
+  );
+  --font-size-3: calc(
+    var(--font-size-base-fluid) * pow(var(--font-size-ratio-fluid), 3)
+  );
+  --font-size-4: calc(
+    var(--font-size-base-fluid) * pow(var(--font-size-ratio-fluid), 4)
+  );
+  --font-size-5: calc(
+    var(--font-size-base-fluid) * pow(var(--font-size-ratio-fluid), 5)
+  );
+  --font-size-6: calc(
+    var(--font-size-base-fluid) * pow(var(--font-size-ratio-fluid), 6)
+  );
 }

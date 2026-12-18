@@ -9,16 +9,12 @@
   예) s에서 xl로: calc(var(--space-s-min) + (var(--space-xl-max) - var(--space-s-min)) * var(--fluid))
 */
 :root {
-  /* 기준값. 단위 없는 px 숫자이므로 속성에 직접 쓰지 않는다. */
-  --space-base-min: 16;
-  --space-base-max: 20;
-  /* 화면 너비에 따라 변하는 기준값. 0.0625rem(= 1/16rem)을 곱해 px 숫자를 rem으로 변환 */
+  /* 기준값. 16px, 20px */
+  --space-base-min: 1rem;
+  --space-base-max: 1.25rem;
+  /* 화면 너비에 따라 변하는 기준값 */
   --space-base-fluid: calc(
-    (
-        var(--space-base-min) + (var(--space-base-max) - var(--space-base-min)) *
-          var(--fluid)
-      ) *
-      0.0625rem
+    var(--space-base-min) + (var(--space-base-max) - var(--space-base-min)) * var(--fluid)
   );
 
   /* 화면 너비에 따라 변하는 값 */
@@ -35,28 +31,28 @@
   --space-4xl: calc(var(--space-base-fluid) * 8);
 
   /* 최솟값으로 고정 */
-  --space-4xs-min: calc(var(--space-base-min) * 0.25 * 0.0625rem);
-  --space-3xs-min: calc(var(--space-base-min) * 0.375 * 0.0625rem);
-  --space-2xs-min: calc(var(--space-base-min) * 0.5 * 0.0625rem);
-  --space-xs-min: calc(var(--space-base-min) * 0.75 * 0.0625rem);
-  --space-s-min: calc(var(--space-base-min) * 1 * 0.0625rem);
-  --space-m-min: calc(var(--space-base-min) * 1.5 * 0.0625rem);
-  --space-l-min: calc(var(--space-base-min) * 2 * 0.0625rem);
-  --space-xl-min: calc(var(--space-base-min) * 3 * 0.0625rem);
-  --space-2xl-min: calc(var(--space-base-min) * 4 * 0.0625rem);
-  --space-3xl-min: calc(var(--space-base-min) * 6 * 0.0625rem);
-  --space-4xl-min: calc(var(--space-base-min) * 8 * 0.0625rem);
+  --space-4xs-min: calc(var(--space-base-min) * 0.25);
+  --space-3xs-min: calc(var(--space-base-min) * 0.375);
+  --space-2xs-min: calc(var(--space-base-min) * 0.5);
+  --space-xs-min: calc(var(--space-base-min) * 0.75);
+  --space-s-min: calc(var(--space-base-min) * 1);
+  --space-m-min: calc(var(--space-base-min) * 1.5);
+  --space-l-min: calc(var(--space-base-min) * 2);
+  --space-xl-min: calc(var(--space-base-min) * 3);
+  --space-2xl-min: calc(var(--space-base-min) * 4);
+  --space-3xl-min: calc(var(--space-base-min) * 6);
+  --space-4xl-min: calc(var(--space-base-min) * 8);
 
   /* 최댓값으로 고정 */
-  --space-4xs-max: calc(var(--space-base-max) * 0.25 * 0.0625rem);
-  --space-3xs-max: calc(var(--space-base-max) * 0.375 * 0.0625rem);
-  --space-2xs-max: calc(var(--space-base-max) * 0.5 * 0.0625rem);
-  --space-xs-max: calc(var(--space-base-max) * 0.75 * 0.0625rem);
-  --space-s-max: calc(var(--space-base-max) * 1 * 0.0625rem);
-  --space-m-max: calc(var(--space-base-max) * 1.5 * 0.0625rem);
-  --space-l-max: calc(var(--space-base-max) * 2 * 0.0625rem);
-  --space-xl-max: calc(var(--space-base-max) * 3 * 0.0625rem);
-  --space-2xl-max: calc(var(--space-base-max) * 4 * 0.0625rem);
-  --space-3xl-max: calc(var(--space-base-max) * 6 * 0.0625rem);
-  --space-4xl-max: calc(var(--space-base-max) * 8 * 0.0625rem);
+  --space-4xs-max: calc(var(--space-base-max) * 0.25);
+  --space-3xs-max: calc(var(--space-base-max) * 0.375);
+  --space-2xs-max: calc(var(--space-base-max) * 0.5);
+  --space-xs-max: calc(var(--space-base-max) * 0.75);
+  --space-s-max: calc(var(--space-base-max) * 1);
+  --space-m-max: calc(var(--space-base-max) * 1.5);
+  --space-l-max: calc(var(--space-base-max) * 2);
+  --space-xl-max: calc(var(--space-base-max) * 3);
+  --space-2xl-max: calc(var(--space-base-max) * 4);
+  --space-3xl-max: calc(var(--space-base-max) * 6);
+  --space-4xl-max: calc(var(--space-base-max) * 8);
 }

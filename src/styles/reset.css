@@ -29,7 +29,7 @@
 
 :where(body) {
   /* svh: 모바일 주소창이 보이는 상태에서도 넘치지 않는 높이 */
-  min-height: 100svh;
+  min-block-size: 100svh;
   /* 한글 장문 기준. 제목과 폼 요소는 아래에서 따로 지정 */
   line-height: 1.6;
   /* 긴 단어나 URL이 영역을 넘치지 않도록 줄바꿈 */
@@ -56,12 +56,12 @@
 
 :where(img, picture, video, canvas, svg) {
   display: block;
-  max-width: 100%;
+  max-inline-size: 100%;
 }
 
 /* width, height 속성이 있어도 줄어들 때 비율 유지 */
 :where(img, video) {
-  height: auto;
+  block-size: auto;
 }
 
 /* 폼 요소가 글꼴을 상속하도록 설정 */
@@ -88,9 +88,12 @@
   text-wrap: pretty;
 }
 
-/* rows가 없는 textarea가 지나치게 작아지는 것을 방지 */
+/* rows가 없는 textarea는 입력한 내용에 맞춰 높이가 늘어남. rows를 지정하면 그 줄 수로 고정 */
 :where(textarea:not([rows])) {
-  min-height: 10em;
+  /* 너비까지 내용에 맞춰 변하는 것을 방지 */
+  inline-size: 100%;
+  min-block-size: 10em;
+  field-sizing: content;
 }
 
 /* 앵커로 이동한 요소가 화면 끝에 붙지 않도록 여유 확보 */

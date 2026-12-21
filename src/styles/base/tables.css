@@ -1,0 +1,33 @@
+/* base/tables.css
+   [원본 C] 표 기본 모양 (C의 base/_table.scss) */
+
+table {
+  /* [원본 C] / [원본→최신] width → inline-size, margin: 1.5rem 0 → margin-block */
+  inline-size: 100%;
+  margin-block: var(--space-m);
+  border-collapse: collapse;
+
+  /* [원본 C] 캡션은 표 아래 */
+  & caption {
+    padding: var(--space-2xs);
+    caption-side: bottom;
+  }
+}
+
+:is(td, th) {
+  /* [원본 C] / [원본→최신] text-align: left → start (쓰기 방향을 따름) */
+  padding: var(--space-2xs);
+  text-align: start;
+  border: 1px solid var(--color-border);
+}
+
+th {
+  /* [원본 C] */
+  font-weight: var(--weight-bold);
+  background: var(--color-surface);
+}
+
+/* [원본 C] 짝수 행 배경 */
+tr:nth-child(even) {
+  background: var(--color-surface);
+}

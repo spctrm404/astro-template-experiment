@@ -1,0 +1,33 @@
+/* base/code.css
+   [원본 C] 인라인 코드와 코드 블록 (C의 base/_code.scss) */
+
+code {
+  /* [원본 C] */
+  font-family: var(--font-code);
+  font-size: 93%;
+  background: var(--color-surface);
+  /* [원본 C] 여러 줄로 끊겨도 padding 유지 */
+  box-decoration-break: clone;
+
+  /* [원본→최신] p code, li code → 중첩 */
+  :is(p, li) > & {
+    padding: 0.125em 0.35em;
+    border-radius: var(--radius-s);
+  }
+}
+
+/* [원본 C] pre:has(code) */
+pre:has(code) {
+  /* [원본→최신] overflow-x: scroll → overflow: auto (필요할 때만 스크롤바) */
+  padding: var(--space-xs);
+  margin: 0;
+  overflow: auto;
+  overflow-wrap: normal;
+  background: var(--color-surface);
+  border-radius: var(--radius-s);
+
+  & code {
+    color: var(--color-text);
+    background: none;
+  }
+}

@@ -1,0 +1,20 @@
+/* blocks/prose.css
+   [원본 B C] 마크다운 렌더 결과처럼 클래스를 달 수 없는 긴 글. class="prose flow"로 flow와 함께 사용 */
+.prose {
+  /* [원본 C] 기본 흐름 간격 (B는 --space-m) */
+  --flow-space: var(--space-s-m);
+
+  /* [원본 C] 긴 글은 줄 간격을 넓게 (C의 --line-height-loose) */
+  line-height: 1.7;
+
+  /* [원본 C] 블록 덩어리와 제목 앞뒤는 더 띄움
+     [원본→최신] .prose :is(...) 반복 → 중첩, C의 --space-l-xl → --space-l */
+  & :is(pre, pre + *, figure, figure + *, h2, h3, h4) {
+    --flow-space: var(--space-l);
+  }
+
+  /* [원본 C] 인용은 본문보다 좁게 / [원본→최신] max-width → max-inline-size */
+  & blockquote {
+    max-inline-size: 52ch;
+  }
+}

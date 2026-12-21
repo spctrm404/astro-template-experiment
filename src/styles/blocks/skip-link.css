@@ -1,0 +1,18 @@
+/* blocks/skip-link.css
+   [원본 C] 키보드 사용자를 위한 "본문으로 건너뛰기" 링크. 평소에는 숨기고 포커스되면 보임
+   사용: <a class="skip-link visually-hidden" href="#main">본문으로 건너뛰기</a>
+   [원본→최신] C의 clip: rect() 숨김 규칙 두 벌 → utilities/visually-hidden.css의
+               :not(:focus, :active)에 맡기고, 여기서는 보일 때의 모양만 정함 */
+.skip-link {
+  /* [원본 C] / [원본→최신] top/left → inset-block-start/inset-inline-start */
+  position: absolute;
+  inset-block-start: var(--space-s);
+  inset-inline-start: var(--space-s);
+  z-index: 999;
+  display: block;
+  /* [원본 C] 포커스됐을 때 모양 */
+  padding: var(--space-xs);
+  line-height: 1;
+  color: var(--color-text);
+  background-color: var(--color-canvas);
+}

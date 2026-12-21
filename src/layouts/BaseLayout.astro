@@ -1,0 +1,37 @@
+---
+import { Font } from "astro:assets";
+// fonts.mjs의 cssVariable은 일반 문자열 타입이라, <Font>가 받는 "등록된 이름" 타입으로 맞춰 준다
+import type { CssVariable } from "astro:assets";
+import { fonts } from "../styles/fonts.mjs";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+}
+
+const { title = "Astro" } = Astro.props;
+---
+
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    {/* 컴포넌트 CSS가 먼저 로드돼도 레이어 순서가 바뀌지 않도록 */}
+    <style is:inline>@layer reset, tokens, base, compositions, blocks, utilities;</style>
+    {/* src/styles/fonts.mjs에 등록한 웹폰트. 폰트를 바꿀 때 이 줄은 고치지 않는다 */}
+    {fonts.map((font) => <Font cssVariable={font.cssVariable as CssVariable} preload={font.preload} />)}
+    {/*
+      Adobe Fonts를 쓸 때만: 웹 프로젝트의 임베드 코드를 이 주석 아래에 붙여 넣는다.
+      예) <link rel="stylesheet" href="https://use.typekit.net/○○○○.css" />
+      그다음 src/styles/tokens/primitives.css의 --font-sans를 고친다. (자세한 내용: src/styles/fonts.mjs의 "■ Adobe Fonts")
+      이 주석은 Astro 주석이라 빌드 결과에 남지 않는다.
+    */}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

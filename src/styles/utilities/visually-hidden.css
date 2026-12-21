@@ -1,0 +1,16 @@
+/* utilities/visually-hidden.css
+   [원본 B C] 화면에서는 숨기고 스크린 리더에는 읽히게 */
+.visually-hidden {
+  /* [최신] 포커스되면 보이게 (스킵 링크에도 재사용) */
+  &:not(:focus, :active) {
+    position: absolute;
+    /* [원본→최신] width/height → 논리 속성 */
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    /* [원본 B C] */
+    white-space: nowrap;
+    /* [원본→최신] 폐기된 clip: rect() → clip-path */
+    clip-path: inset(50%);
+  }
+}

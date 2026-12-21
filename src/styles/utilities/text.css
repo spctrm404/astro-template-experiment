@@ -1,0 +1,45 @@
+/* utilities/text.css
+   한 가지 일만 하는 글자 유틸. 필요할 때 하나씩 늘림 */
+
+/* [원본 C] */
+.text-center {
+  text-align: center;
+}
+
+/* [최신] 쓰기 방향을 따르는 start/end 정렬 (left/right 대신) */
+.text-start {
+  text-align: start;
+}
+
+.text-end {
+  text-align: end;
+}
+
+/* [원본→최신] B는 Tailwind가 토큰에서 크기 유틸(text-step-*)을 생성 → 직접 작성 */
+.text-step--1 {
+  font-size: var(--step--1);
+}
+
+.text-step-0 {
+  font-size: var(--step-0);
+}
+
+.text-step-1 {
+  font-size: var(--step-1);
+}
+
+.text-step-2 {
+  font-size: var(--step-2);
+}
+
+.text-step-3 {
+  font-size: var(--step-3);
+}
+
+.text-step-4 {
+  font-size: var(--step-4);
+}
+
+.text-step-5 {
+  font-size: var(--step-5);
+}

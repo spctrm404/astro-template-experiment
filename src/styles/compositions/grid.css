@@ -1,0 +1,24 @@
+/* compositions/grid.css
+   [원본 B C] 미디어 쿼리 없는 자동 그리드, [data-layout] 변형은 [원본 B]
+
+   --grid-min        칸 최소 폭
+   --grid-placement  auto-fill(칸 크기 유지) | auto-fit(남는 공간 채움)
+   --gutter          칸 사이 간격 */
+.grid {
+  display: grid;
+  /* [최신] min(…, 100%): 최소 폭보다 화면이 좁아도 가로 넘침 없음 */
+  grid-template-columns:
+    repeat(var(--grid-placement, auto-fill), minmax(min(var(--grid-min, 16rem), 100%), 1fr));
+  gap: var(--gutter);
+
+  /* [원본→최신] .grid[data-layout] 별도 규칙 → 중첩 */
+  &[data-layout="halves"] {
+    --grid-placement: auto-fit;
+    --grid-min: 30rem;
+  }
+
+  &[data-layout="thirds"] {
+    --grid-placement: auto-fit;
+    --grid-min: 18rem;
+  }
+}

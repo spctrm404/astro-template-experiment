@@ -1,0 +1,54 @@
+/* tokens/scale.css
+   [원본 B A C] 뷰포트에 따라 연속으로 변하는 유동 타입·스페이스 스케일과 토큰 이름(--step-*, --space-*)
+   [원본→최신] B는 JSON+JS, C는 utopia.fyi 계산기에서 clamp() 값을 뽑아 붙여넣음
+             → progress()로 뷰포트 진행률(0~1)을 구하고 pow()로 비율 스케일을 CSS 안에서 계산.
+               최소/최대 크기나 비율을 바꾸면 모든 단계가 따라 바뀌어 외부 도구가 필요 없음 */
+:root {
+  /* 기준값: 320px에서 16px·비율 1.2, 1240px에서 20px·비율 1.25 (C의 기본 설정과 같은 값) */
+  --fluid-min-vw: 20rem;
+  --fluid-max-vw: 77.5rem;
+  --type-min: 1rem;
+  --type-max: 1.25rem;
+  --ratio-min: 1.2;
+  --ratio-max: 1.25;
+
+  /* [최신] progress(): 100vw가 min~max 사이 어디쯤인지 0~1로. 범위 밖은 clamp로 고정 */
+  --fluid: clamp(0, progress(100vw, var(--fluid-min-vw), var(--fluid-max-vw)), 1);
+
+  /* [최신] pow()로 단계별 최소/최대 크기 → --fluid로 보간 */
+  --step--1-min: calc(var(--type-min) / var(--ratio-min));
+  --step--1-max: calc(var(--type-max) / var(--ratio-max));
+  --step-1-min: calc(var(--type-min) * var(--ratio-min));
+  --step-1-max: calc(var(--type-max) * var(--ratio-max));
+  --step-2-min: calc(var(--type-min) * pow(var(--ratio-min), 2));
+  --step-2-max: calc(var(--type-max) * pow(var(--ratio-max), 2));
+  --step-3-min: calc(var(--type-min) * pow(var(--ratio-min), 3));
+  --step-3-max: calc(var(--type-max) * pow(var(--ratio-max), 3));
+  --step-4-min: calc(var(--type-min) * pow(var(--ratio-min), 4));
+  --step-4-max: calc(var(--type-max) * pow(var(--ratio-max), 4));
+  --step-5-min: calc(var(--type-min) * pow(var(--ratio-min), 5));
+  --step-5-max: calc(var(--type-max) * pow(var(--ratio-max), 5));
+
+  --step--1: calc(var(--step--1-min) + (var(--step--1-max) - var(--step--1-min)) * var(--fluid));
+  --step-0: calc(var(--type-min) + (var(--type-max) - var(--type-min)) * var(--fluid));
+  --step-1: calc(var(--step-1-min) + (var(--step-1-max) - var(--step-1-min)) * var(--fluid));
+  --step-2: calc(var(--step-2-min) + (var(--step-2-max) - var(--step-2-min)) * var(--fluid));
+  --step-3: calc(var(--step-3-min) + (var(--step-3-max) - var(--step-3-min)) * var(--fluid));
+  --step-4: calc(var(--step-4-min) + (var(--step-4-max) - var(--step-4-min)) * var(--fluid));
+  --step-5: calc(var(--step-5-min) + (var(--step-5-max) - var(--step-5-min)) * var(--fluid));
+
+  /* [원본 B C] 스페이스 = 기본 크기(step-0)의 배수. 이름과 배수는 Utopia 기본값(0.25 ~ 6) 그대로 */
+  --space-3xs: calc(var(--step-0) * 0.25);
+  --space-2xs: calc(var(--step-0) * 0.5);
+  --space-xs: calc(var(--step-0) * 0.75);
+  --space-s: var(--step-0);
+  --space-m: calc(var(--step-0) * 1.5);
+  --space-l: calc(var(--step-0) * 2);
+  --space-xl: calc(var(--step-0) * 3);
+  --space-2xl: calc(var(--step-0) * 4);
+
+  /* [원본 B C] 쌍 스페이스(작은 화면 s → 큰 화면 m). [최신] 같은 progress() 보간으로 계산 */
+  --space-s-m: calc(var(--type-min) + (var(--type-max) * 1.5 - var(--type-min)) * var(--fluid));
+  --space-s-l: calc(var(--type-min) + (var(--type-max) * 2 - var(--type-min)) * var(--fluid));
+  --space-xl-2xl: calc(var(--type-min) * 3 + (var(--type-max) * 4 - var(--type-min) * 3) * var(--fluid));
+}

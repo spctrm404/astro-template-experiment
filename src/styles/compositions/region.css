@@ -1,0 +1,8 @@
+/* compositions/region.css
+   [원본 B C] 섹션 위아래에 일정한 여백 (B는 utilities, C는 compositions에 둠 → 섹션 배치이므로 composition)
+   [원본→최신] padding-top + padding-bottom → padding-block
+
+   --region-space  위아래 여백 */
+.region {
+  padding-block: var(--region-space, var(--space-xl-2xl));
+}

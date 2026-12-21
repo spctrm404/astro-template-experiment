@@ -1,0 +1,98 @@
+/* base/reset.css
+   브라우저마다 다른 기본 스타일을 고르게 맞추고, 쓰기 편한 기본값을 정함 (영문 기준.
+   한글 본문에 맞춘 값은 base/global.css)
+
+   모든 선택자를 :where()로 감싸 명시도를 0으로 둠.
+   레이어 없이 이 파일만 불러와도, 클래스든 요소 선택자든 어떤 스타일이 와도 이 파일의 규칙을 덮어씀.
+   명시도가 모두 같으므로 이 파일 안에서는 뒤에 적은 규칙이 이김 */
+
+/* 너비와 높이에 padding과 border를 포함.
+   ::before, ::after는 :where() 안에 넣을 수 없어 명시도가 (0, 0, 1)로 남음 */
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+:where(html) {
+  /* 모바일에서 화면을 가로로 돌릴 때 글자가 임의로 커지는 것을 막음.
+     -webkit-, -moz- 접두사는 빌드 때 자동으로 붙음 */
+  text-size-adjust: none;
+  /* height: auto, block-size: auto 같은 키워드 크기로도 트랜지션 가능 (Chromium만, 나머지는 무시).
+     이것만으로는 아무것도 움직이지 않음. transition을 건 곳에서만 작동 */
+  interpolate-size: allow-keywords;
+}
+
+/* 아래 여백 제거. 요소 사이 간격은 위쪽 여백(flow 컴포지션)으로 정함 */
+:where(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, pre, figure, blockquote, hr) {
+  margin-block-end: 0;
+}
+
+:where(body) {
+  /* 페이지가 적어도 화면 높이만큼은 차도록. svb는 주소창이 보이는 상태(가장 작은 화면) 기준이라
+     주소창이 나타나고 사라져도 높이가 흔들리지 않음 */
+  min-block-size: 100svb;
+  /* 기본 여백(8px) 제거. 남겨 두면 min-block-size와 더해져 내용이 짧아도 세로 스크롤이 생김 */
+  margin: 0;
+  /* 읽기 편한 본문 줄 간격 (브라우저 기본값은 약 1.2). 제목·폼 요소는 아래에서 따로 지정 */
+  line-height: 1.5;
+}
+
+/* role="list"를 명시한 목록만 기호 제거. Safari는 기호를 없앤 목록을 목록으로 읽지 않으므로,
+   목록임을 role로 밝힌 경우에만 적용 */
+:where(ul[role="list"], ol[role="list"]) {
+  list-style: none;
+}
+
+/* 클래스 없는 링크는 주변 글자색을 따름 */
+:where(a:not([class])) {
+  color: currentColor;
+}
+
+/* 미디어 요소가 글줄 사이에 끼지 않고, 부모보다 넓어지지 않도록 */
+:where(img, picture, video, canvas, svg) {
+  display: block;
+  max-inline-size: 100%;
+}
+
+/* width, height 속성이 있어도 줄어들 때 비율 유지.
+   Astro의 <Image>는 width, height 속성을 출력하므로 없으면 좁은 화면에서 찌그러짐 */
+:where(img, video) {
+  block-size: auto;
+}
+
+/* 폼 요소가 주변 글꼴을 따르도록 (기본값은 브라우저 자체 글꼴) */
+:where(input, button, textarea, select) {
+  font: inherit;
+}
+
+/* 제목과 폼 요소는 본문보다 좁은 줄 간격.
+   font: inherit가 line-height도 덮어쓰므로 반드시 그 뒤에 둠 */
+:where(h1, h2, h3, h4, h5, h6, button, input, label) {
+  line-height: 1.1;
+}
+
+/* 제목이 여러 줄이 될 때 줄 길이를 고르게 */
+:where(h1, h2, h3, h4, h5, h6) {
+  text-wrap: balance;
+}
+
+/* 마지막 줄에 낱말 하나만 남는 것을 막음 (Chromium·Safari, Firefox는 무시) */
+:where(p) {
+  text-wrap: pretty;
+}
+
+/* rows가 없는 textarea만. rows를 지정하면 그 줄 수로 고정 */
+:where(textarea:not([rows])) {
+  /* 아래 field-sizing이 너비까지 내용에 맞춰 바꾸는 것을 막음 */
+  inline-size: 100%;
+  /* 최소 3줄 높이 */
+  min-block-size: 3lh;
+  /* 입력 내용에 맞춰 높이가 자동으로 늘어남 (JS 불필요) */
+  field-sizing: content;
+}
+
+/* 앵커로 이동한 요소가 화면 끝에 붙지 않도록 여유 확보 */
+:where(:target) {
+  scroll-margin-block: 5ex;
+}

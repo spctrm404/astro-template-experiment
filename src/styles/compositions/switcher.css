@@ -1,0 +1,27 @@
+/* compositions/switcher.css
+   [원본 B C] 컨테이너가 기준 폭보다 넓으면 항목을 한 줄에 나란히, 좁으면 모두 세로로 쌓음
+   https://every-layout.dev/layouts/switcher/
+
+   --gutter                             항목 사이 간격
+   --switcher-target-container-width    나란히 놓이기 위한 컨테이너 최소 폭
+   --switcher-vertical-alignment        세로 정렬(align-items) */
+.switcher {
+  /* [원본 B C] */
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gutter, var(--space-s-l));
+  align-items: var(--switcher-vertical-alignment, flex-start);
+
+  /* [원본 B C] 컨테이너가 기준보다 좁으면 아주 큰 값(한 줄에 하나), 넓으면 음수 → 0(균등 분할) */
+  & > * {
+    flex-grow: 1;
+    flex-basis: calc((var(--switcher-target-container-width, 40rem) - 100%) * 999);
+  }
+
+  /* [원본 C] 항목이 5개 이상이면 모두 전체 폭 (B는 3번째부터 전체 폭)
+     [원본→최신] .switcher > … 반복 → 중첩 */
+  & > :nth-last-child(n + 5),
+  & > :nth-last-child(n + 5) ~ * {
+    flex-basis: 100%;
+  }
+}

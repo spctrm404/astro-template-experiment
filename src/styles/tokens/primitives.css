@@ -1,0 +1,25 @@
+/* tokens/primitives.css
+   [원본 C] primitive(원시값)와 semantic(의미값) 토큰 분리. 컴포넌트에서는 직접 쓰지 않음 */
+:root {
+  /* [원본→최신] 색 primitive(C는 hex) → oklch(): 밝기(L)가 지각적으로 균일해 단계 만들기 쉬움 */
+  --gray-50: oklch(98% 0.005 260);
+  --gray-900: oklch(18% 0.02 260);
+  --blue-500: oklch(55% 0.22 265);
+  --blue-300: oklch(75% 0.12 265);
+
+  /* [원본 B A C] 폰트 패밀리 토큰
+     [최신] 웹폰트는 src/styles/fonts.mjs에서 Astro 폰트 기능이 --astro-font-*로 정의.
+     등록하지 않으면 var()의 두 번째 값(시스템 글꼴)을 씀
+     Adobe Fonts를 쓸 때만 --font-sans를 직접 고침. 예) --font-sans: "futura-pt", system-ui, sans-serif;
+     (자세한 내용: src/styles/fonts.mjs의 "■ Adobe Fonts") */
+  --font-sans: var(--astro-font-sans, system-ui, sans-serif);
+  --font-mono: var(--astro-font-mono, ui-monospace, "SF Mono", monospace);
+
+  /* [원본 A C] 굵기 토큰 */
+  --weight-regular: 400;
+  --weight-bold: 700;
+  /* [원본 A C] radius 토큰 */
+  --radius-s: 0.25rem;
+  /* [원본 B] 트랜지션 easing 토큰 */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

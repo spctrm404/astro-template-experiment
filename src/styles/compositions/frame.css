@@ -1,0 +1,20 @@
+/* compositions/frame.css
+   [원본 C] 자식(주로 이미지·영상)을 정해진 비율로 잘라 보여줌
+   https://every-layout.dev/layouts/frame/
+
+   --frame-ratio  가로/세로 비율 */
+.frame {
+  /* [원본→최신] C의 --n, --d 두 변수 → --frame-ratio 하나 (aspect-ratio가 "16 / 9"를 그대로 받음) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: var(--frame-ratio, 16 / 9);
+  overflow: hidden;
+
+  /* [원본 C] img·video를 꽉 채워 자름 / [원본→최신] 선택자 두 개 → 중첩 :is() */
+  & > :is(img, video) {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+}

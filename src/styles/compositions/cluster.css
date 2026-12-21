@@ -1,0 +1,15 @@
+/* compositions/cluster.css
+   [원본 B C] 크기가 다른 항목을 같은 간격으로 가로 나열, 자리가 모자라면 줄바꿈
+   https://every-layout.dev/layouts/cluster/
+
+   --gutter                        항목 사이 간격
+   --cluster-horizontal-alignment  가로 정렬(justify-content)
+   --cluster-vertical-alignment    세로 정렬(align-items) */
+.cluster {
+  /* [원본 B C] */
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gutter, var(--space-s-m));
+  align-items: var(--cluster-vertical-alignment, center);
+  justify-content: var(--cluster-horizontal-alignment, flex-start);
+}

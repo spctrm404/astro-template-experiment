@@ -1,0 +1,19 @@
+/* compositions/repel.css
+   [원본 B C] 공간이 있으면 항목을 양끝으로 밀어내고, 좁은 화면에서는 쌓음
+
+   --gutter                     항목 사이 간격
+   --repel-vertical-alignment   세로 정렬(align-items)
+   data-nowrap                  줄바꿈하지 않음 */
+.repel {
+  /* [원본 B C] */
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gutter, var(--space-s-m));
+  align-items: var(--repel-vertical-alignment, center);
+  justify-content: space-between;
+
+  /* [원본→최신] .repel[data-nowrap] 별도 규칙 → 중첩 */
+  &[data-nowrap] {
+    flex-wrap: nowrap;
+  }
+}

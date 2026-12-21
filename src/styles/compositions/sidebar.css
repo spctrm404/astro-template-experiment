@@ -1,0 +1,30 @@
+/* compositions/sidebar.css
+   [원본 B C] 폭이 정해진 사이드바와 유연한 본문을 나란히 두고, 둘 다 들어갈 공간이 없으면 쌓음
+   https://every-layout.dev/layouts/sidebar/
+
+   --gutter                      사이드바와 본문 사이 간격
+   --sidebar-target-width        사이드바 폭
+   --sidebar-content-min-width   본문 최소 폭
+   data-direction="rtl"          사이드바를 끝쪽(마지막 자식)에 둠 [원본 C] */
+.sidebar {
+  /* [원본 B C] */
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gutter, var(--space-s-l));
+
+  /* [원본 B C] 사이드바: 기본은 첫 자식, rtl이면 마지막 자식
+     [원본→최신] C의 :not([data-direction]) / [data-direction='rtl'] 규칙 4개 → 중첩 2개 */
+  &:not([data-direction="rtl"]) > :first-child,
+  &[data-direction="rtl"] > :last-child {
+    flex-grow: 1;
+    flex-basis: var(--sidebar-target-width, 20rem);
+  }
+
+  /* [원본 B C] 본문 / [원본→최신] min-width → min-inline-size */
+  &:not([data-direction="rtl"]) > :last-child,
+  &[data-direction="rtl"] > :first-child {
+    flex-grow: 999;
+    flex-basis: 0;
+    min-inline-size: var(--sidebar-content-min-width, 50%);
+  }
+}

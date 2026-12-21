@@ -1,0 +1,49 @@
+/* compositions/reel.css
+   [원본 C] 가로로 스크롤되는 캐러셀형 레이아웃
+
+   --reel-space       항목 사이 간격
+   --reel-item-width  항목 폭
+   --reel-height      data-variant="img"일 때 높이
+   data-scroll="snap" 항목마다 스크롤이 멈춤 */
+.reel {
+  /* [원본 C] / [원본→최신] height, max-width → block-size, max-inline-size */
+  display: flex;
+  /* [원본→최신] 자식의 margin-inline-start → gap */
+  gap: var(--reel-space, var(--space-m));
+  max-inline-size: 100%;
+  block-size: auto;
+  /* [원본 C] 자식의 hover·포커스 표시가 잘리지 않도록 여유 */
+  padding: var(--space-2xs);
+  margin-inline: auto;
+  /* [원본 C] / [원본→최신] -webkit-overflow-scrolling 삭제(현재 브라우저에서 기본 동작),
+     overflow-x → overflow-inline (쓰기 방향을 따름) */
+  overflow-inline: auto;
+  /* [최신] 가로 스크롤 끝에서 페이지 뒤로가기·스크롤 체인 방지 */
+  overscroll-behavior-inline: contain;
+
+  & > * {
+    flex-shrink: 0;
+    /* [원본 C] 기본 한 화면에 3개 */
+    flex-basis: var(--reel-item-width, calc(33.333% - var(--reel-space, var(--space-m))));
+  }
+
+  /* [원본→최신] .reel[data-scroll='snap'] 규칙 두 개 → 중첩 */
+  &[data-scroll="snap"] {
+    /* [원본→최신] x mandatory → inline mandatory (쓰기 방향을 따름) */
+    scroll-snap-type: inline mandatory;
+
+    & > * {
+      scroll-snap-align: start;
+    }
+  }
+
+  /* [원본 C] 이미지 비율 유지 / [원본→최신] 50vh → 50dvb, width → inline-size */
+  &[data-variant="img"] {
+    block-size: var(--reel-height, 50dvb);
+
+    & > img {
+      inline-size: auto;
+      block-size: 100%;
+    }
+  }
+}

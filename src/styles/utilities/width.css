@@ -1,0 +1,14 @@
+/* utilities/width.css
+   폭 유틸 */
+
+/* [원본 C] 전체 폭, base에서 걸린 최대 폭도 해제
+   [원본→최신] width, max-width: unset → inline-size, max-inline-size: none */
+.w-full {
+  inline-size: 100%;
+  max-inline-size: none;
+}
+
+/* [원본 A C] 읽기 좋은 줄 길이(--measure)로 제한 */
+.measure {
+  max-inline-size: var(--measure);
+}

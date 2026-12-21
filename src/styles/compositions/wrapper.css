@@ -1,0 +1,11 @@
+/* compositions/wrapper.css
+   [원본 B C] 가운데 정렬 컨테이너
+   [원본→최신] max-width: clamp(...) + padding-left/right → min() 한 줄:
+   화면이 좁으면 양쪽 gutter를 뺀 폭, 넓으면 최대 폭
+
+   --wrapper-max  최대 폭
+   --gutter       화면이 좁을 때 양옆 여백 */
+.wrapper {
+  inline-size: min(100% - var(--gutter) * 2, var(--wrapper-max, 80rem));
+  margin-inline: auto;
+}

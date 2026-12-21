@@ -1,0 +1,45 @@
+/* base/forms.css
+   [원본 C] 폼 요소 기본 모양 (C의 base/_form.scss). 체크박스·라디오·select 화살표를 직접 그리는
+   C의 규칙은 넣지 않음. 대신 accent-color로 브라우저 기본 컨트롤에 브랜드색만 입힘 */
+
+fieldset {
+  /* [원본→최신] C의 --stroke-* 토큰 → semantic 토큰 --color-border */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-s);
+}
+
+legend {
+  /* [원본 C] */
+  font-weight: var(--weight-bold);
+}
+
+label {
+  /* [원본 C] */
+  display: block;
+  margin-block: var(--space-3xs);
+}
+
+:is(input:not([type="checkbox"], [type="radio"], [type="color"], [type="range"]), select, textarea) {
+  /* [원본 C] 배경·테두리·글자색을 토큰에서 */
+  padding: var(--space-3xs) var(--space-2xs);
+  color: var(--color-text);
+  background: var(--color-canvas);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-s);
+}
+
+:is(input, select, textarea) {
+  /* [최신] accent-color: 체크박스·라디오·range를 직접 그리지 않고 브랜드색만 적용 */
+  accent-color: var(--color-brand);
+
+  /* [원본→최신] C의 input:disabled + label input:disabled + * → 중첩 */
+  &:disabled {
+    cursor: not-allowed;
+    background: var(--color-surface);
+  }
+}
+
+/* [원본 C] 비활성 입력과 짝인 라벨에도 표시. [최신] :has()로 라벨 쪽에서 판단 */
+label:has(:disabled) {
+  cursor: not-allowed;
+}

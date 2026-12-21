@@ -1,15 +1,30 @@
-/*
-  전역 CSS 진입점. 뒤에 적은 레이어가 우선하고, 레이어 밖의 스타일이 가장 우선한다.
+@layer reset, tokens, base, compositions, blocks, utilities;
 
-  2026년 9월까지 Chrome, Edge, Firefox, Safari가 모두 지원한 기능은 대체 코드 없이 사용한다.
-  최소 버전: Chrome 138, Edge 138, Firefox 155, Safari 26.2. 바꿀 때는 astro.config.mjs도 함께 수정
-*/
-@layer tokens, reset, base, composition, utilities;
+@import "./base/reset.css" layer(reset);
 
-@import "./tokens/fluid.css" layer(tokens);
-@import "./tokens/type.css" layer(tokens);
-@import "./tokens/space.css" layer(tokens);
-@import "./reset.css" layer(reset);
-@import "./base.css" layer(base);
-@import "./composition.css" layer(composition);
-@import "./utilities.css" layer(utilities);
+@import "./tokens/primitives.css" layer(tokens);
+@import "./tokens/scale.css" layer(tokens);
+@import "./tokens/semantic.css" layer(tokens);
+
+@import "./base/global.css" layer(base);
+@import "./base/forms.css" layer(base);
+@import "./base/code.css" layer(base);
+@import "./base/tables.css" layer(base);
+
+@import "./compositions/flow.css" layer(compositions);
+@import "./compositions/wrapper.css" layer(compositions);
+@import "./compositions/region.css" layer(compositions);
+@import "./compositions/cluster.css" layer(compositions);
+@import "./compositions/repel.css" layer(compositions);
+@import "./compositions/sidebar.css" layer(compositions);
+@import "./compositions/switcher.css" layer(compositions);
+@import "./compositions/grid.css" layer(compositions);
+@import "./compositions/reel.css" layer(compositions);
+@import "./compositions/frame.css" layer(compositions);
+
+@import "./blocks/prose.css" layer(blocks);
+@import "./blocks/skip-link.css" layer(blocks);
+
+@import "./utilities/visually-hidden.css" layer(utilities);
+@import "./utilities/text.css" layer(utilities);
+@import "./utilities/width.css" layer(utilities);

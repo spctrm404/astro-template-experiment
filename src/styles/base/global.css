@@ -10,14 +10,9 @@
 /* 페이지 전체의 글꼴, 글자 크기, 글자색, 배경색을 토큰에서 가져옴 (줄 간격은 아래 "한글 본문 조정") */
 :where(body) {
   font-family: var(--font-base);
-  font-size: var(--step-0);
+  font-size: var(--step-1);
   color: var(--color-text);
   background: var(--color-canvas);
-}
-
-/* 한 줄로 쓰는 폼 요소는 위아래 여백 없이 글자 높이만큼만 차지하도록 */
-:where(button, input) {
-  line-height: 1;
 }
 
 /* 제목 단계별 글자 크기 */
@@ -33,22 +28,35 @@
   font-size: var(--step-2);
 }
 
+/* 브라우저 기본값은 h5·h6이 본문보다 작으므로, 본문과 같은 크기로 맞춤 (굵기로 구분) */
+:where(h4, h5, h6) {
+  font-size: var(--step-1);
+}
+
 /* 본문 한 줄이 너무 길어져 읽기 힘들지 않도록 줄 길이 제한 */
 :where(p, li, blockquote:not([class])) {
   max-inline-size: var(--measure);
 }
 
-:where(a) {
+/* 클래스 없는 링크만 (reset.css의 currentColor를 이 프로젝트에 맞게 덮어씀).
+   클래스가 있는 링크는 컴포넌트에서 직접 정함.
+   :any-link로 href가 있는 링크만. href 없는 <a>(페이지네이션의 현재 페이지 등)는 누를 수 없으므로 제외 */
+:where(a:any-link:not([class])) {
   /* 링크를 본문과 구분되는 브랜드색으로 */
   color: var(--color-brand);
 
-  /* 마우스를 올리면 밑줄을 굵게 해서 누를 수 있음을 알림 (표현은 디자인에 맞게) */
-  &:where(:hover) {
-    text-decoration-thickness: 2px;
+  /* 마우스를 올리면 밑줄을 굵게 해서 누를 수 있음을 알림 (표현은 디자인에 맞게).
+     최소 2px, 글자가 크면 글자 크기에 맞춰 더 굵게.
+     터치 기기는 누른 뒤에도 hover 상태가 남으므로 마우스·트랙패드가 있는 기기에서만 */
+  @media (hover: hover) {
+    &:where(:hover) {
+      text-decoration-thickness: max(2px, 0.1em);
+    }
   }
 }
 
-/* 키보드로 이동할 때만 포커스 링 표시 (마우스로 클릭할 때는 표시하지 않음) */
+/* 포커스 표시가 필요할 때만 포커스 링 표시
+   (키보드 이동, 입력칸 클릭 등. 버튼·링크를 마우스로 누를 때는 표시하지 않음) */
 :where(:focus-visible) {
   outline: var(--focus-ring);
   outline-offset: 2px;
@@ -64,8 +72,9 @@
   overflow-wrap: break-word;
 }
 
-/* 여러 줄이 될 수 있는 단문. 한글이 두 줄이 되어도 위아래 줄이 맞닿아 보이지 않는 줄 간격 */
-:where(h1, h2, h3, h4, h5, h6, label) {
+/* 여러 줄이 될 수 있는 단문. 한글이 두 줄이 되어도 위아래 줄이 맞닿아 보이지 않는 줄 간격.
+   버튼은 위아래 여백을 reset.css의 text-box로 잘라내므로 줄 간격을 넓혀도 커지지 않음 */
+:where(h1, h2, h3, h4, h5, h6, button, input, label) {
   line-height: 1.3;
 }
 

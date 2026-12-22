@@ -23,7 +23,7 @@
   interpolate-size: allow-keywords;
 }
 
-/* 아래 여백 제거. 요소 사이 간격은 위쪽 여백(flow 컴포지션)으로 정함 */
+/* 아래 여백 제거. 요소 사이 간격은 위쪽 여백으로 정함 */
 :where(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, pre, figure, blockquote, hr) {
   margin-block-end: 0;
 }
@@ -49,13 +49,15 @@
   color: currentColor;
 }
 
-/* 미디어 요소가 글줄 사이에 끼지 않고, 부모보다 넓어지지 않도록 */
-:where(img, picture, video, canvas, svg) {
+/* 미디어 요소가 글줄 사이에 끼지 않고, 부모보다 넓어지지 않도록.
+   svg는 제외. 문장·버튼 안의 아이콘이 줄을 바꾸지 않도록 (Astro에서 .svg를 컴포넌트로 불러오면 인라인 <svg>로 출력) */
+:where(img, picture, video, canvas) {
   display: block;
   max-inline-size: 100%;
 }
 
-/* width, height 속성이 있어도 줄어들 때 비율 유지.
+/* width, height 속성이 있어도 줄어들 때 비율 유지. 두 요소는 이 속성이 CSS 크기로 들어가서,
+   너비만 줄고 높이는 그대로 남음 (canvas의 속성은 그림 영역 크기라 해당 없음).
    Astro의 <Image>는 width, height 속성을 출력하므로 없으면 좁은 화면에서 찌그러짐 */
 :where(img, video) {
   block-size: auto;
@@ -72,6 +74,13 @@
   line-height: 1.1;
 }
 
+/* 버튼 라벨 위아래의 줄 간격 여백을 잘라 글자 높이에 맞춤. 두 줄로 꺾여도 줄 사이 간격은 유지.
+   cap(영문 대문자 높이)으로 자르면 더 딱 맞지만 대문자보다 큰 글자(한글·한자 등)가 넘쳐 보여,
+   어느 언어든 잘리지 않는 글꼴 높이(text)로 자름 */
+:where(button) {
+  text-box: trim-both text;
+}
+
 /* 제목이 여러 줄이 될 때 줄 길이를 고르게 */
 :where(h1, h2, h3, h4, h5, h6) {
   text-wrap: balance;
@@ -82,14 +91,11 @@
   text-wrap: pretty;
 }
 
-/* rows가 없는 textarea만. rows를 지정하면 그 줄 수로 고정 */
+/* rows가 없는 textarea가 너무 작지 않도록 최소 6줄 높이. rows를 지정하면 그 줄 수를 따름.
+   padding·border를 포함한 높이라 글줄은 6줄보다 조금 적게 보임
+   (box-sizing을 바꾸면 이 textarea만 크기 계산이 달라지므로 그대로 둠) */
 :where(textarea:not([rows])) {
-  /* 아래 field-sizing이 너비까지 내용에 맞춰 바꾸는 것을 막음 */
-  inline-size: 100%;
-  /* 최소 3줄 높이 */
-  min-block-size: 3lh;
-  /* 입력 내용에 맞춰 높이가 자동으로 늘어남 (JS 불필요) */
-  field-sizing: content;
+  min-block-size: 6lh;
 }
 
 /* 앵커로 이동한 요소가 화면 끝에 붙지 않도록 여유 확보 */

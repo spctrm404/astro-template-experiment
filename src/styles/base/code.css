@@ -1,33 +1,43 @@
 /* base/code.css
-   [원본 C] 인라인 코드와 코드 블록 (C의 base/_code.scss) */
+   인라인 코드와 코드 블록의 기본 모양 */
 
+/* 고정폭 글꼴은 같은 크기에서도 주변 글자보다 커 보임.
+   code를 직접 감싼 요소의 글꼴로 소문자 높이 비율을 계산해 code에 물려주면,
+   code가 주변 글자와 소문자 높이가 같아짐 (글꼴을 바꿔도 다시 조정할 필요 없음).
+   pre는 브라우저 기본 글꼴이 고정폭이라 기준이 될 수 없으므로 제외 (코드 블록은 원래 크기).
+   :where()로 명시도를 0으로 둬서 끄고 싶은 곳에는 font-size-adjust: none만 적으면 됨 */
+:where(:not(pre):has(> code)) {
+  font-size-adjust: from-font;
+}
+
+/* 코드임을 알아볼 수 있도록 고정폭 글꼴과 옅은 배경 */
 code {
-  /* [원본 C] */
   font-family: var(--font-code);
-  font-size: 93%;
   background: var(--color-surface);
-  /* [원본 C] 여러 줄로 끊겨도 padding 유지 */
+  /* 코드가 여러 줄로 끊겨도 줄마다 여백과 둥근 모서리 유지 */
   box-decoration-break: clone;
 
-  /* [원본→최신] p code, li code → 중첩 */
-  :is(p, li) > & {
+  /* 코드 블록이 아닌 코드(문장·표·제목·링크 안)는 배경이 글자에 붙지 않도록 여백.
+     em이라 주변 글자 크기에 맞춰 여백도 커짐 */
+  &:not(pre > *) {
     padding: 0.125em 0.35em;
     border-radius: var(--radius-s);
   }
 }
 
-/* [원본 C] pre:has(code) */
+/* 코드 블록. 코드가 없는 pre(아스키 아트 등)는 건드리지 않음 */
 pre:has(code) {
-  /* [원본→최신] overflow-x: scroll → overflow: auto (필요할 때만 스크롤바) */
   padding: var(--space-xs);
   margin: 0;
+  /* 긴 줄은 필요할 때만 가로 스크롤바 */
   overflow: auto;
+  /* body의 overflow-wrap: break-word(base/global.css)가 상속되면 긴 줄이 꺾이므로 되돌림 */
   overflow-wrap: normal;
   background: var(--color-surface);
   border-radius: var(--radius-s);
 
-  & code {
-    color: var(--color-text);
+  /* code 배경이 pre 배경 위에 겹쳐 글자가 있는 줄마다 띠가 생기지 않도록 */
+  & > code {
     background: none;
   }
 }
